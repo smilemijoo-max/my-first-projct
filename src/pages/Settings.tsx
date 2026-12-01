@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { db, deleteMeta, newId, requestPersist, setMeta } from '../db/db';
 import { resizeImage } from '../db/image';
 import { exportBackup, importBackup } from '../db/backup';
@@ -192,6 +192,14 @@ export default function Settings() {
         >
           + 아이 추가
         </button>
+      </section>
+
+      <section className="section">
+        <h2 className="section-title">가족과 공유</h2>
+        <div className="card">
+          <p style={{ marginTop: 0 }}>기록과 사진을 골라 할머니, 할아버지께 보낼 수 있는 보기 전용 파일을 만들어요.</p>
+          <Link to="/share" className="btn primary small">공유 파일 만들기 →</Link>
+        </div>
       </section>
 
       <section className="section">

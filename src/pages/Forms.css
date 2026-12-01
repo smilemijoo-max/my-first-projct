@@ -13,3 +13,5 @@
 .quote-input { font-family: var(--font-doodle); font-size: 20px; background: color-mix(in srgb, var(--sky) 22%, var(--card)); font-weight: 800; letter-spacing: -0.03em; }
 .form-err { color: var(--tomato); font-weight: 700; margin: 0 0 12px; }
 .entry-form { margin-bottom: 24px; }
+.share-summary { padding: 12px 14px; border-radius: 14px; background: var(--paper-2); margin-bottom: 12px; font-size: 15px; }
+.share-summary b { font-size: 20px; font-weight: 900; }

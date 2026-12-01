@@ -63,6 +63,9 @@ export function BottomNav() {
           ))}
         </nav>
         <div className="top-actions">
+          <NavLink to="/share" className="top-share">
+            공유
+          </NavLink>
           <NavLink to={settings.to} className="top-icon" aria-label="설정">
             <Icon d={settings.d} />
           </NavLink>

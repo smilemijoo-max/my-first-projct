@@ -11,6 +11,7 @@ import EntryDetail from './pages/EntryDetail';
 const Growth = lazy(() => import('./pages/Growth'));
 import Gallery from './pages/Gallery';
 import Settings from './pages/Settings';
+import Share from './pages/Share';
 
 /** 컴퓨터용 단축키: N = 기록하기 (글을 쓰는 중에는 작동하지 않음) */
 function useShortcuts() {
@@ -52,6 +53,7 @@ function Animated() {
           <Route path="/growth" element={<Suspense fallback={null}><Growth /></Suspense>} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/share" element={<Share />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </motion.main>

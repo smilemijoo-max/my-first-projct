@@ -60,3 +60,6 @@
   .top-add:hover { background: var(--tomato); color: #fff; }
 }
 @keyframes nav-in { from { transform: translateY(-100%); } }
+@media (min-width: 900px) {
+  .top-share { padding: 8px 14px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 15px; background: color-mix(in srgb, currentColor 12%, transparent); }
+}

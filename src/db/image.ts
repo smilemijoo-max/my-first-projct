@@ -1,5 +1,5 @@
 /** 사진을 최대 1600px, JPEG로 줄여서 저장 용량을 아낀다. */
-export async function resizeImage(file: File, max = 1600, quality = 0.82): Promise<Blob> {
+export async function resizeImage(file: Blob, max = 1600, quality = 0.82): Promise<Blob> {
   try {
     const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' } as ImageBitmapOptions);
     const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
