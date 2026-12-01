@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { lazy, Suspense, useEffect } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ChildFilterProvider } from './lib/filter';
+import { memoryMode } from './db/db';
 import { BottomNav } from './components/BottomNav';
 import Home from './pages/Home';
 import Timeline from './pages/Timeline';
@@ -44,6 +45,11 @@ export default function App() {
   return (
     <HashRouter>
       <ChildFilterProvider>
+        {memoryMode && (
+          <div className="memory-banner" role="status">
+            미리보기 모드예요. 이 화면에서는 브라우저 저장소를 쓸 수 없어서 새로고침하면 기록이 사라져요.
+          </div>
+        )}
         <div className="app">
           <Animated />
         </div>

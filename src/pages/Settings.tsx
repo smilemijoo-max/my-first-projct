@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { db, deleteMeta, newId, requestPersist, setMeta } from '../db/db';
 import { resizeImage } from '../db/image';
 import { exportBackup, importBackup } from '../db/backup';
+import { clearDemo, seedDemo } from '../db/demo';
 import { CHILD_COLORS, type Child } from '../db/schema';
 import { useChildren, useHero, useLocalState } from '../lib/hooks';
 
@@ -89,6 +90,7 @@ export default function Settings() {
   const nav = useNavigate();
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState('');
+  const [demoMsg, setDemoMsg] = useState('');
   const [persisted, setPersisted] = useState<boolean | null>(null);
   const [theme, setTheme] = useLocalState<'auto' | 'light' | 'dark'>('theme', 'auto');
   const [usage, setUsage] = useState('');
@@ -126,6 +128,18 @@ export default function Settings() {
       <section className="section">
         <h2 className="section-title">첫 화면 사진</h2>
         <HeroEditor />
+      </section>
+
+      <section className="section">
+        <h2 className="section-title">예시 기록</h2>
+        <div className="card">
+          <p style={{ marginTop: 0 }}>예시 기록을 넣어서 각 화면이 어떻게 보이는지 둘러볼 수 있어요. 예시에는 ‘예시’ 태그가 붙어 있어서 내 기록은 그대로 두고 예시만 지울 수 있어요.</p>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button className="btn small" onClick={async () => setDemoMsg(`예시 기록 ${await seedDemo()}개를 넣었어요.`)}>예시 기록 넣기</button>
+            <button className="btn small danger" onClick={async () => setDemoMsg(`예시 기록 ${await clearDemo()}개를 지웠어요.`)}>예시 기록만 지우기</button>
+          </div>
+          {demoMsg && <p role="status" style={{ marginBottom: 0, fontWeight: 700 }}>{demoMsg}</p>}
+        </div>
       </section>
 
       <section className="section">

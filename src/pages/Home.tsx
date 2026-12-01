@@ -199,7 +199,7 @@ export default function Home() {
             {recent.length > 0 && <Link to="/timeline">전체 보기 →</Link>}
           </div>
           {entries === undefined ? null : recent.length === 0 ? (
-            <EmptyState text="아직 기록이 없어요. 오늘 있었던 일부터 남겨볼까요?" />
+            <EmptyState text="아직 기록이 없어요. 오늘 있었던 일부터 남기거나, 예시 기록으로 먼저 둘러보세요." demo />
           ) : (
             <div className="masonry">
               {recent.map((e, i) => (
