@@ -6,12 +6,11 @@
 - 설정 → **백업 파일 저장**으로 가끔 백업해 두세요. 다른 기기에서는 **백업에서 불러오기**로 옮길 수 있어요.
 - 첫 화면 사진은 설정 → **첫 화면 사진**에서 고를 수 있어요. 사진도 그 기기에만 저장돼요.
 
-## 홈페이지 주소로 쓰기 (GitHub Pages)
+## 홈페이지 주소
 
-1. 저장소 **Settings → Pages**로 가요.
-2. **Source**: `Deploy from a branch`
-3. **Branch**: `claude/gracious-galileo-7c5myu`, 폴더 `/docs` → **Save**
-4. 1~2분 뒤 https://smilemijoo-max.github.io/my-first-projct/ 에서 열려요.
+https://smilemijoo-max.github.io/my-first-projct/ (gh-pages 브랜치에서 배포)
+
+새 버전을 올리려면 `npm run build:docs`로 docs/를 다시 만든 뒤, docs/ 내용을 gh-pages 브랜치에 그대로 올려요.
 
 ## 개발
 
