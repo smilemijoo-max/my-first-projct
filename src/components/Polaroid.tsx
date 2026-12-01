@@ -1,16 +1,13 @@
 import { useBlobUrl } from '../lib/hooks';
 
-export const tiltFor = (seed: string, max = 3) => {
-  let h = 0;
-  for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) | 0;
-  return ((Math.abs(h) % 100) / 100) * max * 2 - max;
-};
-
-export function Polaroid({ blob, seed, caption, onClick, tape = true }: { blob: Blob; seed: string; caption?: string; onClick?: () => void; tape?: boolean }) {
+/**
+ * 사진 액자. full이면 사진을 자르지 않고 원래 비율 그대로 보여준다(상세 화면).
+ * 아니면 4:5로 자르되 얼굴이 많은 위쪽을 중심으로 맞춘다(카드).
+ */
+export function Polaroid({ blob, caption, onClick, full = false }: { blob: Blob; caption?: string; onClick?: () => void; full?: boolean }) {
   const url = useBlobUrl(blob);
   return (
-    <figure className="polaroid" style={{ rotate: `${tiltFor(seed)}deg` }} onClick={onClick}>
-      {tape && <span className="tape" />}
+    <figure className={`polaroid${full ? ' full' : ''}`} onClick={onClick}>
       <div className="polaroid-img">{url && <img src={url} alt={caption ?? '기록 사진'} loading="lazy" />}</div>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>

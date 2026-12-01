@@ -3,7 +3,7 @@
 .tl-month-title {
   position: sticky; top: 0; z-index: 5;
   display: inline-block; font-size: 22px; padding: 4px 14px; margin-bottom: 10px;
-  background: var(--sun); color: #2B2420; border: 2px solid var(--line); border-radius: 999px; rotate: -1.5deg;
+  background: var(--sun); color: #2B2420; border: 2px solid var(--line); border-radius: 999px;
 }
 .tl-line { border-left: 3px dashed var(--wood-dark); margin-left: 8px; padding-left: 18px; }
 .tl-day-label { position: relative; font-family: var(--font-hand); font-size: 17px; margin: 4px 0 10px; font-weight: 800; letter-spacing: -0.03em; }
@@ -13,5 +13,5 @@
   font-family: var(--font-hand); font-size: 19px; background: var(--sun); color: #2B2420;
   border: 2px solid var(--line); border-radius: 18px; padding: 10px; margin-bottom: 16px; box-shadow: var(--shadow); font-weight: 800; letter-spacing: -0.03em; }
 .detail { margin-bottom: 22px; }
-.detail-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 8px 4px 20px; }
-.detail-photos .polaroid:only-child { grid-column: span 2; }
+.detail-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; padding: 0 0 20px; }
+.detail-photos .polaroid:only-child { grid-column: 1 / -1; }

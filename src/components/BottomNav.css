@@ -26,7 +26,7 @@
   box-shadow: 3px 4px 0 var(--line);
   transition: transform .15s;
 }
-.nav-add:active { transform: scale(.94) rotate(-8deg); }
+.nav-add:active { transform: scale(.94); }
 .nav-add.active { background: var(--basil); }
 
 .top-nav { display: none; }

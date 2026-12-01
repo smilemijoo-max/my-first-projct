@@ -23,7 +23,7 @@
   html .masonry { columns: 2; column-gap: 22px; }
   html .masonry > * { break-inside: avoid; }
   html .entry-card { margin-bottom: 22px; }
-  html .entry-card:hover { transform: translateY(-3px) rotate(0deg) !important; }
+  html .entry-card:hover { transform: translateY(-3px); }
 
   /* 타임라인 */
   html .search { max-width: 520px; }
@@ -40,14 +40,14 @@
   /* 보관함 */
   html .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
   html .thumb { transition: transform .15s; }
-  html .thumb:hover { transform: scale(1.03) rotate(-1deg); }
+  html .thumb:hover { transform: scale(1.03); }
 
   /* 기록하기 */
   html .type-grid { grid-template-columns: repeat(4, 1fr); }
   html .type-tile:last-child:nth-child(odd) { grid-column: auto; min-height: 132px; }
   html .narrow { max-width: 760px; }
   html .detail-photos { grid-template-columns: repeat(3, 1fr); }
-  html .detail-photos .polaroid:only-child { grid-column: span 2; }
+  html .detail-photos .polaroid:only-child { grid-column: 1 / -1; }
 
   /* 설정 */
   html .settings-kids { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }

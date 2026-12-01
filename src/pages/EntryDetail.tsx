@@ -63,7 +63,7 @@ export default function EntryDetail() {
       )}
 
       {params.get('saved') && (
-        <motion.div className="saved-toast" initial={{ scale: 0.6, opacity: 0, rotate: -6 }} animate={{ scale: 1, opacity: 1, rotate: -2 }}>
+        <motion.div className="saved-toast" initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
           <Star size={26} /> 소중한 순간을 저장했어요!
         </motion.div>
       )}
@@ -94,7 +94,7 @@ export default function EntryDetail() {
       {entry.photos.length > 0 && (
         <div className="detail-photos">
           {entry.photos.map((p, i) => (
-            <Polaroid key={i} blob={p} seed={entry.id + i} onClick={() => setOpen(i)} caption={i === 0 ? entry.title : undefined} />
+            <Polaroid key={i} blob={p} full onClick={() => setOpen(i)} caption={i === 0 ? entry.title : undefined} />
           ))}
         </div>
       )}

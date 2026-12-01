@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import type { Child, Entry } from '../db/schema';
 import { typeMeta } from '../db/schema';
 import { formatDate } from '../lib/date';
-import { Polaroid, tiltFor } from './Polaroid';
+import { Polaroid } from './Polaroid';
 
 export function detailLine(e: Entry): string | undefined {
   const d = e.data;
@@ -39,7 +39,7 @@ export function EntryCard({ entry, kids, showDate = true }: { entry: Entry; kids
   const line = detailLine(entry);
   const isQuote = entry.type === 'quote';
   return (
-    <Link to={`/entry/${entry.id}`} className="entry-card card" style={{ rotate: `${tiltFor(entry.id, 0.8)}deg` }}>
+    <Link to={`/entry/${entry.id}`} className="entry-card card">
       <div className="entry-top">
         <span className="type-pill" style={{ background: m.color }}>
           {m.emoji} {m.short}
@@ -60,7 +60,7 @@ export function EntryCard({ entry, kids, showDate = true }: { entry: Entry; kids
       {entry.photos.length > 0 && (
         <div className="entry-photos">
           {entry.photos.slice(0, 3).map((p, i) => (
-            <Polaroid key={i} blob={p} seed={entry.id + i} tape={i === 0} />
+            <Polaroid key={i} blob={p} />
           ))}
           {entry.photos.length > 3 && <span className="more">+{entry.photos.length - 3}</span>}
         </div>

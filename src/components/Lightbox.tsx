@@ -25,9 +25,9 @@ export function Lightbox({ photos, index, onClose, caption }: { photos: Blob[]; 
         <motion.div className="lightbox" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
           <motion.div
             className="lightbox-frame"
-            initial={{ scale: 0.85, rotate: -4 }}
-            animate={{ scale: 1, rotate: 0 }}
-            exit={{ scale: 0.85, rotate: 4 }}
+            initial={{ scale: 0.92 }}
+            animate={{ scale: 1 }}
+            exit={{ scale: 0.92 }}
             onClick={(e) => e.stopPropagation()}
             drag="x"
             dragConstraints={{ left: 0, right: 0 }}

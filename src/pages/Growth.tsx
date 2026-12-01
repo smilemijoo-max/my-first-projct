@@ -141,7 +141,7 @@ export default function Growth() {
                   key={cat}
                   className="sticker"
                   aria-pressed={openCat === cat}
-                  style={{ background: stickerColors[i % stickerColors.length], rotate: `${(i % 3) * 4 - 4}deg`, fontSize: Math.min(26, 16 + list.length * 2) }}
+                  style={{ background: stickerColors[i % stickerColors.length], fontSize: Math.min(26, 16 + list.length * 2) }}
                   onClick={() => setOpenCat(openCat === cat ? null : cat)}
                 >
                   {cat} <span>×{list.length}</span>
@@ -211,7 +211,7 @@ export default function Growth() {
           <h2 className="section-title">💬 {kid.name}의 말 모음</h2>
           <div className="quote-scroller">
             {quotes.map((e, i) => (
-              <Link key={e.id} to={`/entry/${e.id}`} className="quote-mini" style={{ rotate: `${i % 2 ? 1.5 : -1.5}deg`, background: i % 2 ? typeMeta('quote').color : 'var(--card)' }}>
+              <Link key={e.id} to={`/entry/${e.id}`} className="quote-mini" style={{ background: i % 2 ? typeMeta('quote').color : 'var(--card)' }}>
                 “{e.body}”<small>{formatDate(e.date)}</small>
               </Link>
             ))}
