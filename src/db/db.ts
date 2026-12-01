@@ -1,9 +1,10 @@
 import Dexie, { type Table } from 'dexie';
-import { DEFAULT_CHILDREN, type Child, type Entry } from './schema';
+import { DEFAULT_CHILDREN, type Child, type Entry, type Meta } from './schema';
 
 class DiaryDB extends Dexie {
   children!: Table<Child, string>;
   entries!: Table<Entry, string>;
+  meta!: Table<Meta, string>;
 
   constructor() {
     super('raon-chanwoo-diary');
@@ -11,6 +12,8 @@ class DiaryDB extends Dexie {
       children: 'id, order',
       entries: 'id, date, type, *childIds, createdAt',
     });
+    // v2: 첫 화면 사진 등 앱 설정
+    this.version(2).stores({ meta: 'key' });
     this.on('populate', (tx) => {
       tx.table('children').bulkAdd(DEFAULT_CHILDREN);
     });
@@ -18,6 +21,9 @@ class DiaryDB extends Dexie {
 }
 
 export const db = new DiaryDB();
+
+export const setMeta = (key: string, value: Meta['value']) => db.meta.put({ key, value });
+export const deleteMeta = (key: string) => db.meta.delete(key);
 
 export const newId = () =>
   (crypto.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`);

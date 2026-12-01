@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { db, newId, requestPersist } from '../db/db';
+import { db, deleteMeta, newId, requestPersist, setMeta } from '../db/db';
+import { resizeImage } from '../db/image';
 import { exportBackup, importBackup } from '../db/backup';
 import { CHILD_COLORS, type Child } from '../db/schema';
-import { useChildren, useLocalState } from '../lib/hooks';
+import { useChildren, useHero, useLocalState } from '../lib/hooks';
 
 function ChildEditor({ child }: { child: Child }) {
   const [c, setC] = useState(child);
@@ -51,6 +52,38 @@ function ChildEditor({ child }: { child: Child }) {
   );
 }
 
+function HeroEditor() {
+  const hero = useHero();
+  const ref = useRef<HTMLInputElement>(null);
+  return (
+    <div className="card hero-editor">
+      <div className="hero-preview">
+        {hero.url ? <img src={hero.url} alt="첫 화면 사진" style={{ objectPosition: `50% ${hero.focus}%` }} /> : <span>아직 사진이 없어요</span>}
+      </div>
+      <div className="field" style={{ marginTop: 14 }}>
+        <label htmlFor="hero-focus">사진 위치 (위 ↔ 아래)</label>
+        <input id="hero-focus" type="range" min={0} max={100} value={hero.focus} onChange={(e) => setMeta('heroFocus', Number(e.target.value))} disabled={!hero.url} />
+      </div>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <button className="btn primary small" onClick={() => ref.current?.click()}>사진 고르기</button>
+        {hero.custom && <button className="btn small" onClick={() => deleteMeta('heroPhoto')}>기본으로 되돌리기</button>}
+      </div>
+      <p className="muted" style={{ fontSize: 13, marginBottom: 0 }}>사진은 이 기기에만 저장되고 백업 파일에 함께 들어가요.</p>
+      <input
+        ref={ref}
+        type="file"
+        accept="image/*"
+        hidden
+        onChange={async (e) => {
+          const f = e.target.files?.[0];
+          e.target.value = '';
+          if (f) await setMeta('heroPhoto', await resizeImage(f, 2400, 0.86));
+        }}
+      />
+    </div>
+  );
+}
+
 export default function Settings() {
   const kids = useChildren();
   const nav = useNavigate();
@@ -88,6 +121,11 @@ export default function Settings() {
         >
           + 아이 추가
         </button>
+      </section>
+
+      <section className="section">
+        <h2 className="section-title">첫 화면 사진</h2>
+        <HeroEditor />
       </section>
 
       <section className="section">

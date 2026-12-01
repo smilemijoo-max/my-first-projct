@@ -1,5 +1,5 @@
 :root {
-  --paper: #FFF8EE;
+  --paper: #FBF6EC;
   --paper-2: #FBEEDC;
   --wood: #E9D3B4;
   --wood-dark: #B88A5A;
@@ -9,16 +9,20 @@
   --mozz: #FFFFFF;
   --sky: #8EC9F0;
   --grass: #7CC36A;
-  --sun: #FFC94A;
+  --sun: #F9E27D;
+  --butter: #F9E27D;
+  --cream: #FDF6E6;
+  --night: #1C1917;
   --ink: #2B2420;
   --ink-soft: #6E625A;
   --line: #2B2420;
   --card: #FFFFFF;
-  --shadow: 3px 4px 0 rgba(43, 36, 32, 0.9);
+  --shadow: 3px 3px 0 rgba(28, 25, 23, 0.9);
   --radius: 22px;
-  --font-hand: 'Jua', system-ui, sans-serif;
-  --font-doodle: 'Nanum Pen Script', 'Jua', system-ui, sans-serif;
-  --font-body: 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+  /* 앱 전체 글꼴은 하나: Noto Sans KR (굵기로만 위계를 나눔) */
+  --font-body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --font-hand: var(--font-body);
+  --font-doodle: var(--font-body);
   --nav-h: 76px;
   color-scheme: light;
 }

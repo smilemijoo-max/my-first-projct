@@ -1,26 +1,53 @@
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { TYPES } from '../db/schema';
-import { useChildren, useEntries } from '../lib/hooks';
+import { useChildren, useEntries, useHero } from '../lib/hooks';
 import { useChildFilter } from '../lib/filter';
 import { ChildChips } from '../components/ChildChips';
 import { EntryCard } from '../components/EntryCard';
 import { EmptyState } from '../components/EmptyState';
 import { ScrollReveal } from '../components/ScrollReveal';
-import { Ball, Heart, Pizza, Sparkle, Squiggle, Star, Straw, Sun, Underline, Wave } from '../components/Doodles';
-import { ageText, formatDate, todayStr } from '../lib/date';
+import { Marquee } from '../components/Marquee';
+import { formatDate, todayStr } from '../lib/date';
 import './Home.css';
+
+const WORDS = ['하루', '한마디', '용기', '꿈', '발자국'];
+
+function RotatingWord() {
+  const reduce = useReducedMotion();
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reduce) return;
+    const t = setInterval(() => setI((v) => (v + 1) % WORDS.length), 2200);
+    return () => clearInterval(t);
+  }, [reduce]);
+  return (
+    <span className="rotator">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={WORDS[i]}
+          initial={{ y: '0.6em', opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: '-0.6em', opacity: 0 }}
+          transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
+        >
+          {WORDS[i]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
 
 export default function Home() {
   const kids = useChildren();
   const entries = useEntries();
+  const hero = useHero();
   const { child } = useChildFilter();
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
-  const y1 = useTransform(scrollY, [0, 400], [0, reduce ? 0 : -90]);
-  const y2 = useTransform(scrollY, [0, 400], [0, reduce ? 0 : 60]);
-  const rot = useTransform(scrollY, [0, 400], [0, reduce ? 0 : 50]);
+  const photoScale = useTransform(scrollY, [0, 700], [1.06, reduce ? 1.06 : 1.18]);
+  const markY = useTransform(scrollY, [0, 700], [0, reduce ? 0 : -120]);
 
   const filtered = useMemo(
     () => (entries ?? []).filter((e) => child === 'all' || e.childIds.includes(child)),
@@ -28,127 +55,162 @@ export default function Home() {
   );
   const today = todayStr();
   const quotes = filtered.filter((e) => e.type === 'quote');
-  // 날마다 바뀌는 '오늘의 한마디'
   const quote = quotes.length ? quotes[Number(today.replaceAll('-', '')) % quotes.length] : undefined;
   const onThisDay = filtered.filter((e) => e.date.slice(5) === today.slice(5) && e.date.slice(0, 4) !== today.slice(0, 4));
   const recent = filtered.slice(0, 6);
   const todayCount = filtered.filter((e) => e.date === today).length;
-  const shownKids = child === 'all' ? kids : kids.filter((k) => k.id === child);
+  const monthCount = filtered.filter((e) => e.date.slice(0, 7) === today.slice(0, 7)).length;
+
+  const names = kids.map((k) => k.name);
+  const wide = Math.max(names.join('').length, 2);
+  const narrow = Math.max(...names.map((n) => n.length), 2);
 
   return (
-    <div>
-      <header className="hero">
-        <motion.div className="hero-doodle d1" style={{ y: y1, rotate: rot }}><Sun size={74} /></motion.div>
-        <motion.div className="hero-doodle d2" style={{ y: y2 }}><Pizza size={62} /></motion.div>
-        <motion.div className="hero-doodle d3" style={{ y: y1 }}><Straw size={64} /></motion.div>
-        <motion.div className="hero-doodle d4" style={{ y: y2, rotate: rot }}><Star size={30} /></motion.div>
-        <motion.div className="hero-doodle d5" style={{ y: y1 }}><Wave size={70} /></motion.div>
-        <motion.div className="hero-doodle d6" style={{ y: y2, rotate: rot }}><Ball size={38} /></motion.div>
+    <div className="home">
+      <Marquee entries={entries ?? []} kids={kids} />
 
-        <div className="hero-top">
-          <span className="hero-date">{formatDate(today)}</span>
-          <Link to="/settings" className="btn small ghost" aria-label="설정">⚙️</Link>
+      <section className="hero-x" aria-label="첫 화면">
+        {hero.url ? (
+          <motion.img
+            className="hero-photo"
+            src={hero.url}
+            alt={`${names.join(', ')}의 사진`}
+            style={{ scale: photoScale, objectPosition: `50% ${hero.focus}%` }}
+          />
+        ) : (
+          <div className="hero-photo hero-placeholder" />
+        )}
+        <div className="hero-shade" />
+
+        <div className="hero-mtop">
+          <span className="glass-chip">{formatDate(today)}</span>
+          <Link to="/settings" className="glass-chip icon" aria-label="설정">
+            <svg width="18" height="18" viewBox="0 0 28 28" aria-hidden>
+              <path d="M14 10a4 4 0 100 8 4 4 0 000-8zM14 3v3M14 22v3M3 14h3M22 14h3M6.2 6.2l2.1 2.1M19.7 19.7l2.1 2.1M6.2 21.8l2.1-2.1M19.7 8.3l2.1-2.1" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+            </svg>
+          </Link>
         </div>
+
         <motion.h1
-          className="hero-title"
-          initial={reduce ? false : { opacity: 0, y: 20, rotate: -3 }}
-          animate={{ opacity: 1, y: 0, rotate: -1.5 }}
-          transition={{ type: 'spring', stiffness: 120, damping: 12 }}
+          className="wordmark"
+          style={{ y: markY, ['--n-wide' as string]: wide, ['--n-narrow' as string]: narrow }}
+          initial={reduce ? false : { opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }}
         >
-          오늘의
-          <br />
-          <span className="hl">
-            {shownKids.map((k) => k.name).join('·') || '우리 아이'}
-            <Underline />
-          </span>
-        </motion.h1>
-        <p className="hero-sub">
-          {todayCount > 0 ? `오늘 ${todayCount}개의 순간을 담았어요 ✨` : '오늘은 어떤 하루였나요?'}
-        </p>
-        <div className="hero-kids">
-          {shownKids.map((k, i) => (
-            <motion.div
-              key={k.id}
-              className="kid-sticker"
-              style={{ background: k.color }}
-              initial={reduce ? false : { scale: 0, rotate: -20 }}
-              animate={{ scale: 1, rotate: i % 2 ? 4 : -4 }}
-              transition={{ type: 'spring', delay: 0.15 + i * 0.1 }}
-            >
-              <b>{k.name}</b>
-              <span>{[ageText(k.birthDate), k.grade, k.sport].filter(Boolean).join(' · ') || '프로필을 채워주세요'}</span>
-            </motion.div>
+          {names.map((n) => (
+            <span key={n}>{n}</span>
           ))}
+        </motion.h1>
+
+        {!hero.url && !hero.loading && (
+          <Link to="/settings" className="hero-empty">
+            아이들 사진으로 첫 화면 꾸미기 →
+          </Link>
+        )}
+
+        <div className="hero-bottom">
+          <motion.p
+            className="hero-tagline"
+            initial={reduce ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.25 }}
+          >
+            오늘도 한 뼘 더 자란
+            <br />
+            우리의 <RotatingWord />
+          </motion.p>
+          <Link to="/new" className="pill-btn">
+            기록하기
+          </Link>
         </div>
-      </header>
+      </section>
 
-      <ChildChips />
+      <div className="home-body">
+        <div className="today-band">
+          <div>
+            <b>{todayCount}</b>
+            <span>오늘 기록</span>
+          </div>
+          <div>
+            <b>{monthCount}</b>
+            <span>이번 달</span>
+          </div>
+          <div>
+            <b>{filtered.length}</b>
+            <span>모든 순간</span>
+          </div>
+        </div>
 
-      <ScrollReveal>
+        <ChildChips />
+
         <section className="section">
-          <h2 className="section-title">✏️ 빠르게 기록하기</h2>
+          <div className="sec-head">
+            <h2>빠르게 기록하기</h2>
+          </div>
           <div className="quick-grid">
-            {TYPES.map((t, i) => (
-              <motion.div key={t.type} whileTap={{ scale: 0.93, rotate: i % 2 ? 3 : -3 }}>
-                <Link to={`/new?type=${t.type}`} className="quick" style={{ background: t.color }}>
-                  <span className="quick-emoji">{t.emoji}</span>
+            {TYPES.map((t) => (
+              <motion.div key={t.type} whileTap={{ scale: 0.95 }}>
+                <Link to={`/new?type=${t.type}`} className="quick">
+                  <span className="quick-icon" style={{ background: t.color }}>
+                    {t.emoji}
+                  </span>
                   <span>{t.short}</span>
                 </Link>
               </motion.div>
             ))}
           </div>
         </section>
-      </ScrollReveal>
 
-      {quote && (
-        <ScrollReveal>
-          <section className="section">
-            <h2 className="section-title"><Heart size={26} /> 오늘의 한마디</h2>
-            <Link to={`/entry/${quote.id}`} className="quote-hero card">
-              <Sparkle size={22} style={{ position: 'absolute', top: -10, right: 18 }} />
-              <p>“{quote.body}”</p>
-              <span className="muted">
-                {kids.filter((k) => quote.childIds.includes(k.id)).map((k) => k.name).join(', ')} · {formatDate(quote.date)}
-              </span>
-            </Link>
-          </section>
-        </ScrollReveal>
-      )}
+        {quote && (
+          <ScrollReveal>
+            <section className="section">
+              <div className="sec-head">
+                <h2>오늘의 한마디</h2>
+              </div>
+              <Link to={`/entry/${quote.id}`} className="quote-hero">
+                <p>“{quote.body}”</p>
+                <span>
+                  {kids.filter((k) => quote.childIds.includes(k.id)).map((k) => k.name).join(', ')} · {formatDate(quote.date)}
+                </span>
+              </Link>
+            </section>
+          </ScrollReveal>
+        )}
 
-      {onThisDay.length > 0 && (
-        <ScrollReveal>
-          <section className="section">
-            <h2 className="section-title">🕰️ 지난해 오늘</h2>
+        {onThisDay.length > 0 && (
+          <ScrollReveal>
+            <section className="section">
+              <div className="sec-head">
+                <h2>지난해 오늘</h2>
+              </div>
+              <div className="masonry">
+                {onThisDay.slice(0, 4).map((e) => (
+                  <EntryCard key={e.id} entry={e} kids={kids} />
+                ))}
+              </div>
+            </section>
+          </ScrollReveal>
+        )}
+
+        <section className="section">
+          <div className="sec-head">
+            <h2>최근 기록</h2>
+            {recent.length > 0 && <Link to="/timeline">전체 보기 →</Link>}
+          </div>
+          {entries === undefined ? null : recent.length === 0 ? (
+            <EmptyState text="아직 기록이 없어요. 오늘 있었던 일부터 남겨볼까요?" />
+          ) : (
             <div className="masonry">
-              {onThisDay.slice(0, 4).map((e) => (
-                <EntryCard key={e.id} entry={e} kids={kids} />
+              {recent.map((e, i) => (
+                <ScrollReveal key={e.id} delay={Math.min(i, 3) * 0.04}>
+                  <EntryCard entry={e} kids={kids} />
+                </ScrollReveal>
               ))}
             </div>
-          </section>
-        </ScrollReveal>
-      )}
-
-      <section className="section">
-        <h2 className="section-title">
-          최근 기록 <Squiggle size={60} />
-        </h2>
-        {entries === undefined ? null : recent.length === 0 ? (
-          <EmptyState text="아직 기록이 없어요. 오늘 있었던 일부터 남겨볼까요?" />
-        ) : (
-          <>
-            <div className="masonry">
-            {recent.map((e, i) => (
-              <ScrollReveal key={e.id} delay={Math.min(i, 3) * 0.04}>
-                <EntryCard entry={e} kids={kids} />
-              </ScrollReveal>
-            ))}
-            </div>
-            <div style={{ textAlign: 'center' }}>
-              <Link to="/timeline" className="btn">전체 타임라인 보기 →</Link>
-            </div>
-          </>
-        )}
-      </section>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

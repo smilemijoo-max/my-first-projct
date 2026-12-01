@@ -1,26 +1,23 @@
 /* 노트북·태블릿 가로 (900px 이상) */
 @media (min-width: 900px) {
   :root { --nav-h: 0px; }
-  html .app { max-width: 1120px; margin-left: 252px; margin-right: auto; padding: 8px 32px 48px; }
-  @media (min-width: 1440px) { html body .app { margin-left: max(252px, calc((100vw - 1120px) / 2)); } }
-  html .page-head h1 { font-size: 36px; }
+  html .app { max-width: 1120px; margin: 0 auto; padding: 84px 32px 64px; }
+  html .home { margin-top: -84px; }
+  html .page-head h1 { font-size: 40px; }
+  html .tl-month-title { top: 76px; }
 
   /* 홈 */
-  html .hero { padding: 26px 36px 32px; margin: 16px 0 20px; }
-  html .hero-title { font-size: 60px; margin-top: 18px; }
-  html .hero-sub { font-size: 32px; }
-  html .kid-sticker { min-width: 180px; padding: 10px 18px; }
-  html .kid-sticker b { font-size: 26px; }
-  html .d1 { right: 60px; top: 70px; }
-  html .d2 { right: 200px; bottom: 40px; }
-  html .d3 { right: 320px; top: 60px; }
-  html .d4 { left: 52%; top: 40px; }
-  html .d6 { right: 120px; bottom: 120px; }
-  html .quick-grid { grid-template-columns: repeat(7, 1fr); gap: 14px; }
-  html .quick { font-size: 17px; }
-  html .quick-emoji { font-size: 32px; }
-  html .home-split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-  html .home-split .section { margin-top: 0; }
+  html .hero-x { height: min(calc(100svh - 38px), 980px); min-height: 640px; }
+  html .wordmark { flex-direction: row; gap: 0.04em; top: 110px; left: 24px; right: 24px; justify-content: space-between;
+    font-size: min(calc((100vw - 48px) / (var(--n-wide) * 1.0)), 42svh); line-height: .9; letter-spacing: -0.07em; }
+  html .hero-mtop { display: none; }
+  html .hero-bottom { left: 32px; right: 32px; bottom: 36px; }
+  html .pill-btn { padding: 14px 28px; font-size: 17px; }
+  html .home-body { padding-top: 32px; }
+  html .today-band { max-width: 640px; }
+  html .quick-grid { grid-template-columns: repeat(7, 1fr); gap: 12px; }
+  html .quote-hero { padding: 40px 44px 30px; }
+  html .quote-hero p { font-size: 44px; }
 
   /* 카드를 여러 열로 (메이슨리) */
   html .masonry { columns: 2; column-gap: 22px; }

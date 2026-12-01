@@ -15,6 +15,24 @@ export function useEntries(): Entry[] | undefined {
   }, []);
 }
 
+/** 첫 화면 사진: 앱에서 고른 사진 → 없으면 배포에 포함된 hero.jpg → 없으면 null */
+export function useHero() {
+  const meta = useLiveQuery(() => db.meta.bulkGet(['heroPhoto', 'heroFocus']), [], undefined);
+  const photo = meta?.[0]?.value instanceof Blob ? (meta[0].value as Blob) : undefined;
+  const focus = typeof meta?.[1]?.value === 'number' ? (meta[1].value as number) : 44;
+  const blobUrl = useBlobUrl(photo);
+  const [fallback, setFallback] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    const src = `${import.meta.env.BASE_URL}hero.jpg`;
+    const img = new Image();
+    img.onload = () => setFallback(src);
+    img.onerror = () => setFallback(null);
+    img.src = src;
+  }, []);
+  const loading = meta === undefined || (!photo && fallback === undefined);
+  return { url: blobUrl ?? (photo ? undefined : fallback ?? undefined), focus, custom: !!photo, loading };
+}
+
 export function useBlobUrl(blob?: Blob): string | undefined {
   const [url, setUrl] = useState<string>();
   useEffect(() => {

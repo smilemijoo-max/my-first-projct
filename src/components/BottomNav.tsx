@@ -1,5 +1,6 @@
-import { NavLink } from 'react-router-dom';
-import { Pizza } from './Doodles';
+import { useEffect, useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { useChildren } from '../lib/hooks';
 import './BottomNav.css';
 
 const Icon = ({ d }: { d: string }) => (
@@ -16,8 +17,18 @@ const items = [
 ];
 const settings = { to: '/settings', label: '설정', d: 'M14 10a4 4 0 100 8 4 4 0 000-8zM14 3v3M14 22v3M3 14h3M22 14h3M6.2 6.2l2.1 2.1M19.7 19.7l2.1 2.1M6.2 21.8l2.1-2.1M19.7 8.3l2.1-2.1' };
 
-/** 휴대폰: 하단 탭 / 노트북: 왼쪽 사이드바 (CSS로 전환) */
+/** 휴대폰: 하단 탭 / 노트북: 위쪽 가로 메뉴 (CSS로 전환) */
 export function BottomNav() {
+  const { pathname } = useLocation();
+  const names = useChildren().map((k) => k.name).join('·');
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 520);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, [pathname]);
+  const overHero = pathname === '/' && !scrolled;
   return (
     <>
       <nav className="bottom-nav" aria-label="메인 메뉴">
@@ -40,25 +51,26 @@ export function BottomNav() {
         ))}
       </nav>
 
-      <aside className="side-nav" aria-label="메인 메뉴">
-        <NavLink to="/" className="side-logo">
-          <Pizza size={44} />
-          <span>
-            라온·찬우
-            <br />
-            <small>성장일기</small>
-          </span>
+      <header className={`top-nav${overHero ? ' over-hero' : ''}`}>
+        <NavLink to="/" className="top-logo" aria-label="홈">
+          {names || '성장일기'}
         </NavLink>
-        <NavLink to="/new" className="btn primary side-add">
-          ✏️ 기록하기
-        </NavLink>
-        {[...items, settings].map((i) => (
-          <NavLink key={i.to} to={i.to} end={i.to === '/'} className="side-item">
-            <Icon d={i.d} />
-            <span>{i.label}</span>
+        <nav className="top-links" aria-label="메인 메뉴">
+          {items.map((i) => (
+            <NavLink key={i.to} to={i.to} end={i.to === '/'} className="top-link">
+              {i.label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="top-actions">
+          <NavLink to={settings.to} className="top-icon" aria-label="설정">
+            <Icon d={settings.d} />
           </NavLink>
-        ))}
-      </aside>
+          <NavLink to="/new" className="top-add">
+            기록하기
+          </NavLink>
+        </div>
+      </header>
     </>
   );
 }

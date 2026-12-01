@@ -75,7 +75,7 @@ export default function EntryDetail() {
         </div>
         <p className="muted" style={{ margin: '0 0 8px' }}>{formatDate(entry.date)}</p>
         {entry.type === 'quote' ? (
-          <blockquote className="quote-bubble" style={{ fontSize: 36 }}>“{entry.body}”</blockquote>
+          <blockquote className="quote-bubble" style={{ fontSize: 26 }}>“{entry.body}”</blockquote>
         ) : (
           <>
             {entry.title && <h2 style={{ fontSize: 28 }}>{entry.title}</h2>}

@@ -6,10 +6,10 @@
 }
 .type-tile:last-child:nth-child(odd) { grid-column: span 2; min-height: 0; }
 .type-emoji { font-size: 32px; line-height: 1; }
-.type-tile b { font-family: var(--font-hand); font-weight: 400; font-size: 20px; }
+.type-tile b { font-family: var(--font-hand); font-weight: 800; font-size: 20px; }
 .type-tile small { font-size: 12.5px; opacity: .85; }
 .chips.wrap { flex-wrap: wrap; overflow: visible; }
 .chip.big { padding: 9px 18px; font-size: 18px; }
-.quote-input { font-family: var(--font-doodle); font-size: 28px; background: color-mix(in srgb, var(--sky) 22%, var(--card)); }
+.quote-input { font-family: var(--font-doodle); font-size: 20px; background: color-mix(in srgb, var(--sky) 22%, var(--card)); font-weight: 800; letter-spacing: -0.03em; }
 .form-err { color: var(--tomato); font-weight: 700; margin: 0 0 12px; }
 .entry-form { margin-bottom: 24px; }

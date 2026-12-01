@@ -1,3 +1,9 @@
+/** 앱 설정. heroPhoto: Blob, heroFocus: 0~100 (사진 세로 위치) */
+export interface Meta {
+  key: string;
+  value: Blob | number | string;
+}
+
 export type EntryType = 'daily' | 'quote' | 'strength' | 'sport' | 'academic' | 'artwork' | 'photo';
 
 export interface Child {
