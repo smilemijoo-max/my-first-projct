@@ -4,6 +4,7 @@ import { db, deleteMeta, newId, requestPersist, setMeta } from '../db/db';
 import { resizeImage } from '../db/image';
 import { exportBackup, importBackup } from '../db/backup';
 import { clearDemo, seedDemo } from '../db/demo';
+import { DEFAULT_TEXTS, saveTexts, useTexts, type HomeTexts } from '../lib/texts';
 import { CHILD_COLORS, type Child } from '../db/schema';
 import { useChildren, useHero, useLocalState } from '../lib/hooks';
 
@@ -49,6 +50,74 @@ function ChildEditor({ child }: { child: Child }) {
         </div>
       </div>
       <button className="btn green small" onClick={save}>{saved ? '저장됨 ✓' : '저장'}</button>
+    </div>
+  );
+}
+
+function TextsEditor() {
+  const saved = useTexts();
+  const kids = useChildren();
+  const [t, setT] = useState<HomeTexts>(saved);
+  const [marquee, setMarquee] = useState(saved.marquee.join('\n'));
+  const [words, setWords] = useState(saved.words.join(', '));
+  const [done, setDone] = useState('');
+  const savedKey = JSON.stringify(saved);
+  useEffect(() => {
+    setT(saved);
+    setMarquee(saved.marquee.join('\n'));
+    setWords(saved.words.join(', '));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [savedKey]);
+
+  const save = async (next: HomeTexts) => {
+    await saveTexts(next);
+    setDone('저장했어요. 첫 화면에 바로 반영돼요.');
+    setTimeout(() => setDone(''), 2500);
+  };
+  const collect = (): HomeTexts => ({
+    ...t,
+    marquee: marquee.split('\n').map((s) => s.trim()).filter(Boolean),
+    words: words.split(',').map((s) => s.trim()).filter(Boolean),
+  });
+
+  return (
+    <div className="card">
+      <div className="field">
+        <label htmlFor="tx-marquee">맨 위 띠 문구 (한 줄에 하나씩)</label>
+        <textarea id="tx-marquee" className="textarea" value={marquee} onChange={(e) => setMarquee(e.target.value)} placeholder="예: 라온 수영 대회 12월 20일" />
+      </div>
+      <label className="check">
+        <input type="checkbox" checked={t.marqueeRecent} onChange={(e) => setT({ ...t, marqueeRecent: e.target.checked })} />
+        최근 기록도 띠에 함께 보여주기 (예: “한마디 · 라온 …”)
+      </label>
+      <div className="field" style={{ marginTop: 14 }}>
+        <label htmlFor="tx-mark">큰 글자</label>
+        <input id="tx-mark" className="input" value={t.wordmark} onChange={(e) => setT({ ...t, wordmark: e.target.value })} placeholder={`비워두면 아이 이름 (${kids.map((k) => k.name).join(' ')})`} />
+        <small className="muted">띄어쓰기마다 휴대폰에서는 줄이 바뀌어요. 짧을수록 크게 보여요.</small>
+      </div>
+      <div className="row">
+        <div className="field">
+          <label htmlFor="tx-t1">아래 문장 첫 줄</label>
+          <input id="tx-t1" className="input" value={t.tagline1} onChange={(e) => setT({ ...t, tagline1: e.target.value })} />
+        </div>
+        <div className="field">
+          <label htmlFor="tx-t2">둘째 줄 앞부분</label>
+          <input id="tx-t2" className="input" value={t.tagline2} onChange={(e) => setT({ ...t, tagline2: e.target.value })} />
+        </div>
+      </div>
+      <div className="field">
+        <label htmlFor="tx-words">둘째 줄에서 바뀌는 단어 (쉼표로 구분)</label>
+        <input id="tx-words" className="input" value={words} onChange={(e) => setWords(e.target.value)} />
+      </div>
+      <div className="field">
+        <label htmlFor="tx-btn">버튼 글자</label>
+        <input id="tx-btn" className="input" value={t.button} onChange={(e) => setT({ ...t, button: e.target.value })} />
+      </div>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <button className="btn primary small" onClick={() => save(collect())}>문구 저장</button>
+        <button className="btn small" onClick={() => save(DEFAULT_TEXTS)}>처음 문구로 되돌리기</button>
+      </div>
+      {done && <p role="status" style={{ marginBottom: 0, fontWeight: 700 }}>{done}</p>}
     </div>
   );
 }
@@ -123,6 +192,11 @@ export default function Settings() {
         >
           + 아이 추가
         </button>
+      </section>
+
+      <section className="section">
+        <h2 className="section-title">첫 화면 문구</h2>
+        <TextsEditor />
       </section>
 
       <section className="section">

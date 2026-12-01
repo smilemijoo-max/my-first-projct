@@ -1,27 +1,25 @@
 import type { Child, Entry } from '../db/schema';
 import { detailLine } from './EntryCard';
-
-const DEFAULTS = [
-  '오늘 있었던 일을 한 줄만 남겨도 충분해요',
-  '아이가 한 말은 금방 잊혀요, 바로 적어두세요',
-  '강점을 발견하면 성장 노트 스티커판에 붙어요',
-  '가끔 설정에서 백업 파일을 저장해 두세요',
-];
+import { typeMeta } from '../db/schema';
 
 function summary(e: Entry, kids: Child[]) {
   const names = kids.filter((k) => e.childIds.includes(k.id)).map((k) => k.name).join('·');
   const text = e.type === 'quote' ? `“${e.body}”` : e.title || detailLine(e) || e.body || '';
-  return `${names} ${text}`.trim();
+  // 누가 한 말/기록인지 헷갈리지 않게 종류를 앞에 붙인다
+  return `${typeMeta(e.type).short} · ${names} ${text}`.trim();
 }
 
-/** 레퍼런스의 상단 띠 배너처럼 최근 기록이 흘러가는 줄 */
-export function Marquee({ entries, kids }: { entries: Entry[]; kids: Child[] }) {
-  const items = [...entries.slice(0, 8).map((e) => summary(e, kids)), ...DEFAULTS].slice(0, 10);
+/** 레퍼런스의 상단 띠 배너. 문구는 설정에서 바꾼다. */
+export function Marquee({ messages, entries, kids, showRecent }: { messages: string[]; entries: Entry[]; kids: Child[]; showRecent: boolean }) {
+  const items = [...messages.filter(Boolean), ...(showRecent ? entries.slice(0, 6).map((e) => summary(e, kids)) : [])];
+  if (items.length === 0) return null;
+  // 문구가 적어도 화면을 채우도록 반복
+  const filled = Array.from({ length: Math.max(1, Math.ceil(6 / items.length)) }, () => items).flat();
   const row = (
     <div className="marquee-row" aria-hidden>
-      {items.map((t, i) => (
+      {filled.map((t, i) => (
         <span key={i}>
-          {t.length > 48 ? `${t.slice(0, 48)}…` : t}
+          {t.length > 56 ? `${t.slice(0, 56)}…` : t}
           <i>•</i>
         </span>
       ))}

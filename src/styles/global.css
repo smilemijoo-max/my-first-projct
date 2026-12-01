@@ -93,3 +93,5 @@ a { color: inherit; }
 .hero-preview img { width: 100%; height: 100%; object-fit: cover; }
 input[type='range'] { width: 100%; accent-color: var(--tomato); }
 .memory-banner { position: sticky; top: 0; z-index: 80; background: var(--night); color: var(--cream); font-size: 13px; font-weight: 700; text-align: center; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); }
+.check { display: flex; align-items: center; gap: 10px; font-size: 15px; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--tomato); flex: none; }

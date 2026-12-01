@@ -12,29 +12,29 @@ import { EmptyState } from '../components/EmptyState';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { Marquee } from '../components/Marquee';
 import { formatDate, todayStr } from '../lib/date';
+import { useTexts } from '../lib/texts';
 import './Home.css';
 
-const WORDS = ['하루', '한마디', '용기', '꿈', '발자국'];
-
-function RotatingWord() {
+function RotatingWord({ words }: { words: string[] }) {
+  const WORDS = words.length ? words : [''];
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
   useEffect(() => {
     if (reduce) return;
     const t = setInterval(() => setI((v) => (v + 1) % WORDS.length), 2200);
     return () => clearInterval(t);
-  }, [reduce]);
+  }, [reduce, WORDS.length]);
   return (
     <span className="rotator">
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
-          key={WORDS[i]}
+          key={`${i}-${WORDS[i % WORDS.length]}`}
           initial={{ y: '0.6em', opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: '-0.6em', opacity: 0 }}
           transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
         >
-          {WORDS[i]}
+          {WORDS[i % WORDS.length]}
         </motion.span>
       </AnimatePresence>
     </span>
@@ -45,6 +45,7 @@ export default function Home() {
   const kids = useChildren();
   const entries = useEntries();
   const hero = useHero();
+  const texts = useTexts();
   const { child } = useChildFilter();
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
@@ -68,12 +69,14 @@ export default function Home() {
   const needBackup = lastBackup !== -1 && (entries?.length ?? 0) >= 5 && (backupDays === null || backupDays >= 14);
 
   const names = kids.map((k) => k.name);
-  const wide = Math.max(names.join('').length, 2);
-  const narrow = Math.max(...names.map((n) => n.length), 2);
+  // 큰 글자: 설정에서 쓴 문구(띄어쓰기로 줄 나눔), 없으면 아이 이름
+  const markWords = texts.wordmark.trim() ? texts.wordmark.trim().split(/\s+/) : names;
+  const wide = Math.max(markWords.join('').length, 2);
+  const narrow = Math.max(...markWords.map((n) => n.length), 2);
 
   return (
     <div className="home">
-      <Marquee entries={entries ?? []} kids={kids} />
+      <Marquee messages={texts.marquee} showRecent={texts.marqueeRecent} entries={entries ?? []} kids={kids} />
 
       <section className="hero-x" aria-label="첫 화면">
         {hero.url ? (
@@ -104,8 +107,8 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }}
         >
-          {names.map((n) => (
-            <span key={n}>{n}</span>
+          {markWords.map((n, i) => (
+            <span key={i}>{n}</span>
           ))}
         </motion.h1>
 
@@ -122,12 +125,12 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.25 }}
           >
-            오늘도 한 뼘 더 자란
-            <br />
-            우리의 <RotatingWord />
+            {texts.tagline1}
+            {texts.tagline1 && <br />}
+            {texts.tagline2} <RotatingWord words={texts.words} />
           </motion.p>
           <Link to="/new" className="pill-btn">
-            기록하기
+            {texts.button || '기록하기'}
           </Link>
         </div>
       </section>
