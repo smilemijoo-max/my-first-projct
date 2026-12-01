@@ -267,6 +267,7 @@ def main():
     ap.add_argument("--card-aspect", type=float, default=0.8, help="가로/세로, 기본 4:5")
     ap.add_argument("--card-scale", type=float, default=2.6, help="얼굴폭 대비 카드폭")
     ap.add_argument("--no-subs", action="store_true")
+    ap.add_argument("--sequence", help="장면 순서 고정 (예: 1,3,4,8). 자막 i번째에 i번째 장면")
     ap.add_argument("--plan-only", action="store_true")
     ap.add_argument("--model-dir", default=os.path.join(HERE, ".models"))
     a = ap.parse_args()
@@ -290,6 +291,11 @@ def main():
         lines = [l.strip() for l in open(a.script, encoding="utf-8") if l.strip()]
         subs = script_to_subs(lines, speech_segments(talk, dur))
     plan = plan_scenes(subs, scenes, dur)
+    if a.sequence:
+        byid = {sc["id"]: sc for sc in scenes}
+        seq = [byid[int(x)] for x in a.sequence.split(",")]
+        for i, p in enumerate(plan):
+            p["scene"] = seq[i % len(seq)]
     print("\n장면 매칭표")
     for p in plan:
         print(f"  {p['start']:6.2f}-{p['end']:6.2f}s  #{p['scene']['id']:<2} {p['scene']['desc'][:24]:<24}  | {p['text']}")
