@@ -45,7 +45,11 @@ const root = createRoot(document.getElementById('root')!);
     if (import.meta.env.VITE_DEMO === '1') {
       // 시안: 처음 열면 예시 기록을 채워서 바로 둘러볼 수 있게
       const { db } = await import('./db/db');
-      if ((await db.entries.count()) === 0) await (await import('./db/demo')).seedDemo();
+      try {
+        if ((await db.entries.count()) === 0) await (await import('./db/demo')).seedDemo();
+      } catch (err) {
+        console.warn('예시 기록을 넣지 못했어요:', err); // 예시가 없어도 홈페이지는 연다
+      }
     }
     const { default: App } = await import('./App');
     root.render(

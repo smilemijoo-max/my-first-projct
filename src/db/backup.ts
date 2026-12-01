@@ -18,7 +18,7 @@ const blobToDataUrl = (b: Blob) =>
     r.readAsDataURL(b);
   });
 
-const dataUrlToBlob = async (u: string) => (await fetch(u)).blob();
+import { dataUrlToBlob } from '../lib/dataurl';
 
 export async function exportBackup() {
   const children = await db.children.toArray();

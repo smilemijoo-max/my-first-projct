@@ -1,5 +1,6 @@
 import { db, newId } from './db';
 import type { Entry } from './schema';
+import { dataUrlToBlob } from '../lib/dataurl';
 
 export const DEMO_TAG = '예시';
 
@@ -16,7 +17,11 @@ export async function seedDemo() {
   const b = kids[1]?.id ?? kids[0]?.id ?? 'chanwoo';
   let photo: Blob | undefined;
   const hero = (window as { __HERO__?: string }).__HERO__;
-  if (hero) photo = await (await fetch(hero)).blob();
+  try {
+    if (hero) photo = dataUrlToBlob(hero);
+  } catch {
+    photo = undefined; // 사진 없이도 예시는 넣는다
+  }
 
   const now = Date.now();
   const E = (p: Partial<Entry> & Pick<Entry, 'type' | 'childIds' | 'date'>, i: number): Entry => ({
