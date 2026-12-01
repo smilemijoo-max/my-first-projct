@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>성장일기 사용 설명서</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" />
+<style>
+  :root {
+    --paper: #FBF6EC; --card: #FFFFFF; --ink: #1C1917; --soft: #6E625A; --line: #1C1917;
+    --tomato: #E8402F; --butter: #F9E27D; --night: #1C1917; --cream: #FDF6E6;
+    --font: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #1F1A17; --card: #2D2622; --ink: #F6EDE2; --soft: #BDAE9F; --line: #F6EDE2; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); line-height: 1.7; letter-spacing: -0.015em; word-break: keep-all; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left, 0px)) 80px; }
+  header { background: var(--night); color: var(--cream); }
+  header .wrap { padding-top: 56px; padding-bottom: 48px; }
+  h1 { font-size: clamp(36px, 7vw, 60px); font-weight: 900; letter-spacing: -0.06em; line-height: 1.05; margin: 0 0 14px; }
+  header p { margin: 0; font-size: 17px; opacity: .85; }
+  h2 { font-size: 26px; font-weight: 900; letter-spacing: -0.045em; margin: 48px 0 6px; }
+  h2 small { display: inline-block; font-size: 13px; font-weight: 700; background: var(--butter); color: #1C1917; padding: 2px 10px; border-radius: 999px; vertical-align: middle; margin-left: 6px; letter-spacing: 0; }
+  .lead { color: var(--soft); margin: 0 0 16px; }
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 10px; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  ol.steps li::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; background: var(--tomato); color: #fff; font-weight: 900; display: grid; place-items: center; }
+  ol.steps li > div { min-width: 0; padding-top: 4px; }
+  b { font-weight: 800; }
+  code, kbd { font-family: var(--font); font-weight: 700; background: color-mix(in srgb, var(--butter) 55%, transparent); padding: 1px 7px; border-radius: 6px; }
+  kbd { border: 1.5px solid var(--line); background: var(--card); }
+  .note { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: color-mix(in srgb, var(--tomato) 10%, var(--card)); border: 1.5px solid var(--tomato); }
+  .note p { margin: 0; }
+  .note p + p { margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; overflow: hidden; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid color-mix(in srgb, var(--line) 18%, transparent); vertical-align: top; }
+  th { font-weight: 800; width: 34%; }
+  tr:last-child td, tr:last-child th { border-bottom: 0; }
+  .table-scroll { overflow-x: auto; }
+  a { color: var(--tomato); font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>성장일기<br />사용 설명서</h1>
+    <p>라온이와 찬우의 하루, 한마디, 강점, 운동, 학업, 사진을 모아두는 홈페이지예요.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>바로 쓰기 <small>설치 없음</small></h2>
+  <p class="lead">이 묶음에 들어 있는 <code>성장일기.html</code> 파일 하나로 작동해요.</p>
+  <ol class="steps">
+    <li><div>압축을 풀고 <b>성장일기</b> 폴더를 <b>문서</b> 폴더처럼 오래 둘 곳으로 옮겨요.</div></li>
+    <li><div><code>성장일기.html</code>을 <b>더블클릭</b>해요. <b>크롬</b>이나 <b>엣지</b>에서 열면 가장 잘 작동해요. 다른 브라우저로 열리면 파일을 마우스 오른쪽 버튼으로 눌러 <b>연결 프로그램 → Chrome</b>을 고르세요.</div></li>
+    <li><div>열린 화면에서 <kbd>Ctrl</kbd> + <kbd>D</kbd> (맥은 <kbd>⌘</kbd> + <kbd>D</kbd>)를 눌러 <b>즐겨찾기</b>에 추가해요. 다음부터는 즐겨찾기에서 바로 열 수 있어요.</div></li>
+  </ol>
+  <div class="note">
+    <p><b>파일은 늘 같은 자리에 두세요.</b> 기록은 그 컴퓨터의 브라우저 안에 저장돼요. 파일을 다른 곳으로 옮기거나 다른 브라우저로 열면 기록이 안 보일 수 있어요.</p>
+    <p>새 버전 파일을 받으면 <b>같은 자리에 같은 이름으로 덮어쓰기</b> 하세요. 기록은 그대로 남아요.</p>
+  </div>
+
+  <h2>인터넷 주소로 쓰기 <small>휴대폰과 함께 쓸 때 추천</small></h2>
+  <p class="lead">한 번만 설정하면 <b>smilemijoo-max.github.io/my-first-projct</b> 주소로 어디서나 열 수 있고, 컴퓨터에 앱처럼 설치할 수 있어요.</p>
+  <ol class="steps">
+    <li><div>GitHub에서 <b>my-first-projct</b> 저장소 → <b>Settings</b> → 왼쪽 메뉴 <b>Pages</b>로 가요.</div></li>
+    <li><div><b>Source</b>를 <code>Deploy from a branch</code>로, <b>Branch</b>를 <code>claude/gracious-galileo-7c5myu</code>, 폴더를 <code>/docs</code>로 고르고 <b>Save</b>를 눌러요.</div></li>
+    <li><div>1~2분 뒤 <a href="https://smilemijoo-max.github.io/my-first-projct/">smilemijoo-max.github.io/my-first-projct</a>를 열어요.</div></li>
+    <li><div><b>컴퓨터에 앱으로 설치:</b> 크롬은 주소창 오른쪽의 <b>설치</b> 아이콘(모니터 모양)을, 엣지는 <b>앱 사용 가능 → 설치</b>를 눌러요. 바탕화면과 시작 메뉴에 아이콘이 생기고, 따로 창으로 열려요. 인터넷이 없어도 열려요.</div></li>
+    <li><div><b>휴대폰:</b> 같은 주소를 열고 아이폰은 Safari <b>공유 → 홈 화면에 추가</b>, 안드로이드는 Chrome 메뉴 <b>홈 화면에 추가</b>를 눌러요.</div></li>
+  </ol>
+  <div class="note">
+    <p>이 주소에는 아이들 사진이 들어 있지 않아요. 처음 열면 <b>설정 → 첫 화면 사진</b>에서 사진을 골라주세요. 사진은 그 기기에만 저장돼요.</p>
+  </div>
+
+  <h2>기록 지키기와 옮기기</h2>
+  <p class="lead">파일, 인터넷 주소, 휴대폰은 각자 따로 저장해요. 백업 파일로 옮기고 지켜요.</p>
+  <ol class="steps">
+    <li><div><b>설정 → 백업 파일 저장</b>을 눌러요. 크롬과 엣지는 <b>저장 창</b>이 떠서 폴더를 고를 수 있어요(예: 구글 드라이브 폴더). 파일 이름은 <code>성장일기-백업-날짜.json</code>이고 사진도 함께 들어가요.</div></li>
+    <li><div>이 파일을 구글 드라이브, 네이버 MYBOX, 카카오톡 나에게 보내기 같은 곳에 보관해요.</div></li>
+    <li><div>다른 컴퓨터나 휴대폰에서는 <b>설정 → 백업에서 불러오기</b>로 그 파일을 고르면 기록이 합쳐져요.</div></li>
+  </ol>
+  <div class="note">
+    <p>마지막 백업에서 <b>2주</b>가 지나면 첫 화면에 알림이 떠요. 브라우저의 <b>인터넷 사용 기록 삭제</b>에서 <b>쿠키 및 사이트 데이터</b>를 지우면 기록도 지워지니 조심하세요.</p>
+  </div>
+
+  <h2>알아두면 편한 것</h2>
+  <div class="table-scroll">
+    <table>
+      <tr><th>새 기록 쓰기</th><td>키보드 <kbd>N</kbd>, 또는 오른쪽 위 <b>기록하기</b></td></tr>
+      <tr><th>한 아이만 보기</th><td>화면의 <b>라온</b> / <b>찬우</b> 버튼. 다른 탭으로 옮겨도 선택이 유지돼요</td></tr>
+      <tr><th>기록 찾기</th><td><b>타임라인</b> 위쪽 검색 칸에 말, 제목, 태그를 입력해요</td></tr>
+      <tr><th>운동 기록 그래프</th><td>운동 기록에 <b>숫자</b>를 넣으면 <b>성장</b> 탭에 그래프가 그려져요. 수영처럼 ‘초’ 단위는 빠를수록 위로 가요</td></tr>
+      <tr><th>첫 화면 사진</th><td><b>설정 → 첫 화면 사진</b>에서 바꾸고, 슬라이더로 얼굴 위치를 맞춰요</td></tr>
+      <tr><th>예시 기록 지우기</th><td><b>설정 → 예시 기록만 지우기</b>. 내가 쓴 기록은 그대로 남아요</td></tr>
+      <tr><th>아이 정보</th><td><b>설정 → 아이 프로필</b>에서 생일, 학년, 대표 운동, 색을 바꿔요</td></tr>
+      <tr><th>어두운 화면</th><td><b>설정 → 화면</b>에서 밝게 / 어둡게를 골라요</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

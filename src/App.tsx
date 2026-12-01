@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { lazy, Suspense, useEffect } from 'react';
-import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { ChildFilterProvider } from './lib/filter';
 import { memoryMode } from './db/db';
 import { BottomNav } from './components/BottomNav';
@@ -12,7 +12,25 @@ const Growth = lazy(() => import('./pages/Growth'));
 import Gallery from './pages/Gallery';
 import Settings from './pages/Settings';
 
+/** 컴퓨터용 단축키: N = 기록하기 (글을 쓰는 중에는 작동하지 않음) */
+function useShortcuts() {
+  const nav = useNavigate();
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.metaKey || e.ctrlKey || e.altKey || t.closest('input, textarea, select, [contenteditable]')) return;
+      if (e.key === 'n' || e.key === 'N' || e.key === 'ㅜ') {
+        e.preventDefault();
+        nav('/new');
+      }
+    };
+    window.addEventListener('keydown', on);
+    return () => window.removeEventListener('keydown', on);
+  }, [nav]);
+}
+
 function Animated() {
+  useShortcuts();
   const loc = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);

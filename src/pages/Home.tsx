@@ -1,5 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '../db/db';
 import { useEffect, useMemo, useState } from 'react';
 import { TYPES } from '../db/schema';
 import { useChildren, useEntries, useHero } from '../lib/hooks';
@@ -60,6 +62,10 @@ export default function Home() {
   const recent = filtered.slice(0, 6);
   const todayCount = filtered.filter((e) => e.date === today).length;
   const monthCount = filtered.filter((e) => e.date.slice(0, 7) === today.slice(0, 7)).length;
+
+  const lastBackup = useLiveQuery(async () => (await db.meta.get('lastBackup'))?.value as number | undefined, [], -1);
+  const backupDays = typeof lastBackup === 'number' && lastBackup > 0 ? Math.floor((Date.now() - lastBackup) / 86400000) : null;
+  const needBackup = lastBackup !== -1 && (entries?.length ?? 0) >= 5 && (backupDays === null || backupDays >= 14);
 
   const names = kids.map((k) => k.name);
   const wide = Math.max(names.join('').length, 2);
@@ -142,11 +148,19 @@ export default function Home() {
           </div>
         </div>
 
+        {needBackup && (
+          <Link to="/settings" className="backup-nudge">
+            <b>{backupDays === null ? '아직 백업한 적이 없어요' : `마지막 백업이 ${backupDays}일 전이에요`}</b>
+            <span>기록은 이 브라우저에만 있어요. 설정에서 백업 파일을 저장해 두세요 →</span>
+          </Link>
+        )}
+
         <ChildChips />
 
         <section className="section">
           <div className="sec-head">
             <h2>빠르게 기록하기</h2>
+            <span className="kbd-hint">키보드 <kbd>N</kbd></span>
           </div>
           <div className="quick-grid">
             {TYPES.map((t) => (

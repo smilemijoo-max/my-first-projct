@@ -107,3 +107,10 @@
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
 }
+
+.backup-nudge { display: flex; flex-direction: column; gap: 2px; margin-bottom: 18px; padding: 14px 18px; border-radius: 18px; background: color-mix(in srgb, var(--tomato) 12%, var(--card)); border: 1.5px solid var(--tomato); color: var(--ink); text-decoration: none; }
+.backup-nudge b { font-size: 16px; font-weight: 800; }
+.backup-nudge span { font-size: 13.5px; color: var(--ink-soft); }
+.kbd-hint { display: none; font-size: 13px; color: var(--ink-soft); }
+.kbd-hint kbd { font: inherit; font-weight: 800; padding: 1px 7px; border: 1.5px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); }
+@media (min-width: 900px) and (hover: hover) { .kbd-hint { display: inline; } }

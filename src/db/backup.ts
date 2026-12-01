@@ -1,4 +1,4 @@
-import { db } from './db';
+import { db, setMeta } from './db';
 import type { Child, Entry, Meta } from './schema';
 
 interface BackupFile {
@@ -35,24 +35,49 @@ export async function exportBackup() {
     ),
   };
   const blob = new Blob([JSON.stringify(out)], { type: 'application/json' });
-  const name = `성장일기-백업-${new Date().toISOString().slice(0, 10)}.json`;
+  const date = new Date().toISOString().slice(0, 10);
+  const name = `성장일기-백업-${date}.json`;
+  const done = async () => {
+    await setMeta('lastBackup', Date.now());
+    return entries.length;
+  };
+
+  // 1) 크롬·엣지(컴퓨터): '다른 이름으로 저장' 창에서 폴더를 고른다
+  const picker = (window as { showSaveFilePicker?: (o: object) => Promise<FileSystemFileHandle> }).showSaveFilePicker;
+  if (picker && !/Android|iPhone|iPad/i.test(navigator.userAgent)) {
+    try {
+      const handle = await picker({ suggestedName: name, types: [{ description: '성장일기 백업', accept: { 'application/json': ['.json'] } }] });
+      const w = await handle.createWritable();
+      await w.write(blob);
+      await w.close();
+      return done();
+    } catch (err) {
+      if ((err as DOMException).name === 'AbortError') return -1;
+      // 창을 띄울 수 없는 곳이면 아래 방법으로
+    }
+  }
+
+  // 2) 휴대폰: 공유 시트(파일 저장, 카카오톡, 드라이브 등)
   const file = new File([blob], name, { type: 'application/json' });
-  // 휴대폰에서는 공유 시트(파일 저장, 카카오톡, 드라이브 등)로 보내기
-  if (navigator.canShare?.({ files: [file] })) {
+  if (/Android|iPhone|iPad/i.test(navigator.userAgent) && navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title: name });
-      return entries.length;
+      return done();
     } catch (err) {
       if ((err as DOMException).name === 'AbortError') return -1;
     }
   }
+
+  // 3) 그 밖: 바로 내려받기 (한글 이름이 무시되는 브라우저가 있어 영문 이름)
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = name;
+  a.download = `growth-diary-backup-${date}.json`;
+  document.body.appendChild(a);
   a.click();
+  a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
-  return entries.length;
+  return done();
 }
 
 export async function importBackup(file: File): Promise<number> {
