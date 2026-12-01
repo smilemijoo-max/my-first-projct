@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main, claude/gracious-galileo-7c5myu]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

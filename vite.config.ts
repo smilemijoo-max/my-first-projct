@@ -3,14 +3,25 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 // ARTIFACT=1: claude.ai 미리보기용 빌드 (상대 경로, 서비스워커 없음)
-const artifact = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.ARTIFACT === '1';
+const env = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {};
+const artifact = env.ARTIFACT === '1';
+// SINGLE=1: 더블클릭으로 여는 한 파일짜리 버전 (scripts/single-file.mjs가 합침)
+const single = env.SINGLE === '1';
+// DOCS=1: GitHub Pages 'docs 폴더' 배포용
+const docs = env.DOCS === '1';
 
 export default defineConfig({
-  base: artifact ? './' : '/my-first-projct/',
-  build: artifact ? { outDir: 'dist-artifact' } : {},
+  base: artifact || single ? './' : '/my-first-projct/',
+  build: artifact
+    ? { outDir: 'dist-artifact' }
+    : single
+      ? { outDir: 'dist-single', assetsInlineLimit: 100_000_000, rolldownOptions: { output: { codeSplitting: false } } }
+      : docs
+        ? { outDir: 'docs', emptyOutDir: true }
+        : {},
   plugins: [
     react(),
-    !artifact && VitePWA({
+    !artifact && !single && VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icons/icon.svg'],
       manifest: {

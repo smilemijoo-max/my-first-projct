@@ -23,7 +23,8 @@ export function useHero() {
   const blobUrl = useBlobUrl(photo);
   const [fallback, setFallback] = useState<string | null | undefined>(undefined);
   useEffect(() => {
-    const src = `${import.meta.env.BASE_URL}hero.jpg`;
+    // 한 파일짜리 버전은 사진을 파일 안에 넣어둠 (window.__HERO__)
+    const src = (window as { __HERO__?: string }).__HERO__ ?? `${import.meta.env.BASE_URL}hero.jpg`;
     const img = new Image();
     img.onload = () => setFallback(src);
     img.onerror = () => setFallback(null);
