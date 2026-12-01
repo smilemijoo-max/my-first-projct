@@ -1,0 +1,53 @@
+.bottom-nav {
+  position: fixed; z-index: 50;
+  left: 50%; transform: translateX(-50%);
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  width: min(528px, calc(100% - 24px));
+  height: var(--nav-h);
+  display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
+  background: var(--card);
+  border: 2px solid var(--line); border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 0 6px;
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  text-decoration: none; color: var(--ink-soft);
+  font-family: var(--font-hand); font-size: 13px;
+  padding: 6px 0; border-radius: 18px;
+}
+.nav-item.active { color: var(--ink); }
+.nav-item.active svg { color: var(--tomato); }
+.nav-add {
+  justify-self: center;
+  width: 60px; height: 60px; margin-top: -30px;
+  display: grid; place-items: center;
+  background: var(--tomato); color: #fff;
+  border: 2px solid var(--line); border-radius: 50%;
+  box-shadow: 3px 4px 0 var(--line);
+  transition: transform .15s;
+}
+.nav-add:active { transform: scale(.94) rotate(-8deg); }
+.nav-add.active { background: var(--basil); }
+
+.side-nav { display: none; }
+@media (min-width: 900px) {
+  .bottom-nav { display: none; }
+  .side-nav {
+    display: flex; flex-direction: column; gap: 6px;
+    position: fixed; z-index: 50; top: 16px; bottom: 16px; left: 16px; width: 220px;
+    padding: 20px 14px;
+    background: var(--card); border: 2px solid var(--line); border-radius: 28px; box-shadow: var(--shadow);
+  }
+  .side-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-hand); font-size: 22px; line-height: 1.1; margin: 0 4px 18px; }
+  .side-logo small { font-size: 15px; color: var(--ink-soft); }
+  .side-add { margin-bottom: 14px; padding: 12px; font-size: 18px; }
+  .side-item {
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px;
+    text-decoration: none; color: var(--ink-soft); font-family: var(--font-hand); font-size: 18px;
+    border: 2px solid transparent;
+  }
+  .side-item:hover { background: var(--paper-2); color: var(--ink); }
+  .side-item.active { background: var(--sun); color: #2B2420; border-color: var(--line); }
+  .side-item:last-child { margin-top: auto; }
+}

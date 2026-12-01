@@ -1,0 +1,18 @@
+.search { margin-bottom: 8px; }
+.tl-month { margin-top: 22px; }
+.tl-month-title {
+  position: sticky; top: 0; z-index: 5;
+  display: inline-block; font-size: 22px; padding: 4px 14px; margin-bottom: 10px;
+  background: var(--sun); color: #2B2420; border: 2px solid var(--line); border-radius: 999px; rotate: -1.5deg;
+}
+.tl-line { border-left: 3px dashed var(--wood-dark); margin-left: 8px; padding-left: 18px; }
+.tl-day-label { position: relative; font-family: var(--font-hand); font-size: 17px; margin: 4px 0 10px; }
+.tl-dot { position: absolute; left: -28px; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--tomato); border: 2px solid var(--line); }
+.saved-toast {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--font-hand); font-size: 19px; background: var(--sun); color: #2B2420;
+  border: 2px solid var(--line); border-radius: 18px; padding: 10px; margin-bottom: 16px; box-shadow: var(--shadow);
+}
+.detail { margin-bottom: 22px; }
+.detail-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 8px 4px 20px; }
+.detail-photos .polaroid:only-child { grid-column: span 2; }

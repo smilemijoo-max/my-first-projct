@@ -1,0 +1,60 @@
+/* 노트북·태블릿 가로 (900px 이상) */
+@media (min-width: 900px) {
+  :root { --nav-h: 0px; }
+  html .app { max-width: 1120px; margin-left: 252px; margin-right: auto; padding: 8px 32px 48px; }
+  @media (min-width: 1440px) { html body .app { margin-left: max(252px, calc((100vw - 1120px) / 2)); } }
+  html .page-head h1 { font-size: 36px; }
+
+  /* 홈 */
+  html .hero { padding: 26px 36px 32px; margin: 16px 0 20px; }
+  html .hero-title { font-size: 60px; margin-top: 18px; }
+  html .hero-sub { font-size: 32px; }
+  html .kid-sticker { min-width: 180px; padding: 10px 18px; }
+  html .kid-sticker b { font-size: 26px; }
+  html .d1 { right: 60px; top: 70px; }
+  html .d2 { right: 200px; bottom: 40px; }
+  html .d3 { right: 320px; top: 60px; }
+  html .d4 { left: 52%; top: 40px; }
+  html .d6 { right: 120px; bottom: 120px; }
+  html .quick-grid { grid-template-columns: repeat(7, 1fr); gap: 14px; }
+  html .quick { font-size: 17px; }
+  html .quick-emoji { font-size: 32px; }
+  html .home-split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  html .home-split .section { margin-top: 0; }
+
+  /* 카드를 여러 열로 (메이슨리) */
+  html .masonry { columns: 2; column-gap: 22px; }
+  html .masonry > * { break-inside: avoid; }
+  html .entry-card { margin-bottom: 22px; }
+  html .entry-card:hover { transform: translateY(-3px) rotate(0deg) !important; }
+
+  /* 타임라인 */
+  html .search { max-width: 520px; }
+  html .tl-line { padding-left: 26px; }
+  html .tl-dot { left: -36px; }
+
+  /* 성장 */
+  html .growth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; align-items: start; }
+  html .growth-grid .wide { grid-column: span 2; }
+  html .profile-card { padding: 24px 28px; }
+  html .stat-row { max-width: 640px; }
+  html .quote-mini { flex-basis: 300px; }
+
+  /* 보관함 */
+  html .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  html .thumb { transition: transform .15s; }
+  html .thumb:hover { transform: scale(1.03) rotate(-1deg); }
+
+  /* 기록하기 */
+  html .type-grid { grid-template-columns: repeat(4, 1fr); }
+  html .type-tile:last-child:nth-child(odd) { grid-column: auto; min-height: 132px; }
+  html .narrow { max-width: 760px; }
+  html .detail-photos { grid-template-columns: repeat(3, 1fr); }
+  html .detail-photos .polaroid:only-child { grid-column: span 2; }
+
+  /* 설정 */
+  html .settings-kids { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+
+  html .lightbox-frame { max-width: min(1000px, 90vw); }
+  html .lightbox-link { bottom: 32px; }
+}
