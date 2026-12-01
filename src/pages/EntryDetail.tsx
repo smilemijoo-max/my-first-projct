@@ -18,6 +18,7 @@ export default function EntryDetail() {
   const kids = useChildren();
   const entry = useLiveQuery(() => db.entries.get(id ?? ''), [id], null);
   const [open, setOpen] = useState<number | null>(null);
+  const [askDel, setAskDel] = useState(false);
 
   if (entry === null) return null;
   if (!entry)
@@ -37,19 +38,29 @@ export default function EntryDetail() {
         <button className="btn small ghost" onClick={() => (window.history.length > 1 ? nav(-1) : nav('/timeline'))}>← 뒤로</button>
         <div style={{ display: 'flex', gap: 8 }}>
           <Link to={`/new?edit=${entry.id}`} className="btn small">고치기</Link>
-          <button
-            className="btn small danger"
-            onClick={async () => {
-              if (confirm('이 기록을 지울까요? 되돌릴 수 없어요.')) {
-                await deleteEntry(entry.id);
-                nav('/timeline', { replace: true });
-              }
-            }}
-          >
+          <button className="btn small danger" onClick={() => setAskDel(true)}>
             지우기
           </button>
         </div>
       </header>
+
+      {askDel && (
+        <div className="card confirm-box" role="alertdialog" aria-label="기록 지우기 확인">
+          <p>이 기록을 지울까요? 지우면 되돌릴 수 없어요.</p>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button
+              className="btn small primary"
+              onClick={async () => {
+                await deleteEntry(entry.id);
+                nav('/timeline', { replace: true });
+              }}
+            >
+              네, 지울게요
+            </button>
+            <button className="btn small" onClick={() => setAskDel(false)}>그대로 두기</button>
+          </div>
+        </div>
+      )}
 
       {params.get('saved') && (
         <motion.div className="saved-toast" initial={{ scale: 0.6, opacity: 0, rotate: -6 }} animate={{ scale: 1, opacity: 1, rotate: -2 }}>

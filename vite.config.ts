@@ -2,11 +2,15 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+// ARTIFACT=1: claude.ai 미리보기용 빌드 (상대 경로, 서비스워커 없음)
+const artifact = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.ARTIFACT === '1';
+
 export default defineConfig({
-  base: '/my-first-projct/',
+  base: artifact ? './' : '/my-first-projct/',
+  build: artifact ? { outDir: 'dist-artifact' } : {},
   plugins: [
     react(),
-    VitePWA({
+    !artifact && VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icons/icon.svg'],
       manifest: {
